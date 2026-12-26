@@ -5,6 +5,9 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const productRoutes = require("./routes/productRoutes");
 const authRoutes = require("./routes/authRoutes");
+const cartRoutes = require("./routes/cartRoutes");
+const orderRoutes = require("./routes/orderRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const path = require("path");  // ⭐⭐ IMPORTANT — Fix for path error ⭐⭐
 const app = express();
@@ -45,18 +48,23 @@ app.post("/upload", upload.single("image"), (req, res) => {
     return res.status(400).json({ message: "No image uploaded" });
   }
 
+
   const imageUrl = `http://localhost:8000/uploads/${req.file.filename}`;
 
   res.json({
+
     message: "Image uploaded successfully",
     imageUrl: imageUrl,
   });
-});
 
+});
 
 // routes
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/admin", adminRoutes);
 app.use("/uploads", express.static("uploads"));
 
 // error handlers
